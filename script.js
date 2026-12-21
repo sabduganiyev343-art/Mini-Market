@@ -2,9 +2,12 @@ let Products = document.getElementById("Products")
 let likeCount = document.getElementById("likeCount")
 let cartCount = document.getElementById("cartCount")
 
-let cart = []
-let likes = []
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+let likes = JSON.parse(localStorage.getItem("likes")) || []
 let allProducts = []
+
+likeCount.textContent = likes.length
+cartCount.textContent = cart.length
 
 async function getProducts() {
   let res = await fetch("https://fakestoreapi.com/products")
@@ -36,6 +39,9 @@ function toggle(type, id) {
   let arr = type === "like" ? likes : cart
   let pos = arr.indexOf(id)
   pos === -1 ? arr.push(id) : arr.splice(pos, 1)
+
+  localStorage.setItem("likes", JSON.stringify(likes))
+  localStorage.setItem("cart", JSON.stringify(cart))
 
   likeCount.textContent = likes.length
   cartCount.textContent = cart.length
