@@ -19,7 +19,7 @@ function render() {
   Products.innerHTML = ""
   for (let i = 0; i < allProducts.length; i++) {
     let item = allProducts[i]
-    let som = Math.round(item.price * 12000)
+    let som = Math.round(item.price * 12.000)
     let liked = likes.includes(item.id)
     let inCart = cart.includes(item.id)
 

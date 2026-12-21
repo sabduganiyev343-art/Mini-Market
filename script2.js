@@ -18,7 +18,7 @@ function render() {
     let item = allProducts[i]
     if (!cart.includes(item.id)) continue
 
-    let som = Math.round(item.price * 12000)
+    let som = Math.round(item.price * 12.000)
     total += som
 
     Products.innerHTML += `
